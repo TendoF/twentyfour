@@ -1,0 +1,1363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Twenty4_7evenn | Electricals & Solar — Zimbabwe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black:   #06080a;
+  --dark:    #0c0f12;
+  --dark2:   #121720;
+  --dark3:   #181e28;
+  --dark4:   #1f2735;
+  --dark5:   #242d3a;
+  --gold:    #f5a623;
+  --gold2:   #ffbe4d;
+  --gold3:   #ffd98a;
+  --blue:    #1a3a8f;
+  --blue2:   #2655d4;
+  --blue3:   #4a7aff;
+  --white:   #ffffff;
+  --offwhite:#eef0f4;
+  --text:    #b8c4d4;
+  --text2:   #6a7a8e;
+  --card:    rgba(255,255,255,0.025);
+  --cardhov: rgba(245,166,35,0.07);
+  --border:  rgba(245,166,35,0.1);
+  --borderhov:rgba(245,166,35,0.45);
+  --glow:    0 0 60px rgba(245,166,35,0.18);
+  --glowbig: 0 0 90px rgba(245,166,35,0.28);
+  --blueglow:0 0 40px rgba(26,58,143,0.4);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;overflow-x:hidden;}
+body{font-family:'DM Sans',sans-serif;background:var(--black);color:var(--text);overflow-x:hidden;line-height:1.6;}
+h1,h2,h3,h4,h5{font-family:'Oswald',sans-serif;color:var(--white);letter-spacing:0.01em;}
+a{text-decoration:none;color:inherit;}
+img{max-width:100%;display:block;}
+
+/* ── NOISE TEXTURE ── */
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0.35;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
+  background-size:200px 200px;
+}
+
+/* Circuit grid */
+body::after{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(245,166,35,0.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(245,166,35,0.025) 1px,transparent 1px);
+  background-size:60px 60px;
+}
+
+.glow-orb1{position:fixed;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(245,166,35,0.07) 0%,transparent 65%);top:-300px;right:-200px;pointer-events:none;z-index:0;animation:orb1 18s ease-in-out infinite alternate;}
+.glow-orb2{position:fixed;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(26,58,143,0.12) 0%,transparent 65%);bottom:-200px;left:-100px;pointer-events:none;z-index:0;animation:orb2 12s ease-in-out infinite alternate;}
+.glow-orb3{position:fixed;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(245,166,35,0.05) 0%,transparent 65%);top:50%;left:30%;pointer-events:none;z-index:0;animation:orb1 22s ease-in-out infinite alternate-reverse;}
+@keyframes orb1{0%{transform:translate(0,0) scale(1);}100%{transform:translate(40px,60px) scale(1.1);}}
+@keyframes orb2{0%{transform:translate(0,0);}100%{transform:translate(-30px,-40px);}}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 5%;height:72px;
+  background:rgba(6,8,10,0);
+  backdrop-filter:blur(0px);
+  border-bottom:1px solid transparent;
+  transition:all 0.4s cubic-bezier(0.16,1,0.3,1);
+}
+nav.scrolled{
+  background:rgba(6,8,10,0.94);
+  backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--border);
+  box-shadow:0 4px 40px rgba(0,0,0,0.7);
+}
+.logo{display:flex;align-items:center;gap:14px;text-decoration:none;}
+.logo-badge{
+  width:46px;height:46px;border-radius:10px;flex-shrink:0;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 24px rgba(245,166,35,0.55);
+  transition:all 0.3s;position:relative;overflow:hidden;
+}
+.logo-badge::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,0.2),transparent);}
+.logo:hover .logo-badge{box-shadow:0 0 38px rgba(245,166,35,0.85);transform:rotate(-6deg) scale(1.05);}
+.logo-text .t1{display:block;font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--white);letter-spacing:0.08em;line-height:1.1;}
+.logo-text .t2{display:block;font-size:0.58rem;color:var(--gold2);letter-spacing:0.18em;text-transform:uppercase;}
+.nav-links{display:flex;align-items:center;gap:2px;}
+.nav-links a{padding:7px 14px;border-radius:6px;font-size:0.79rem;font-weight:500;color:var(--text2);transition:all 0.2s;letter-spacing:0.05em;text-transform:uppercase;}
+.nav-links a:hover{color:var(--white);background:rgba(255,255,255,0.05);}
+.nav-cta{
+  display:flex;align-items:center;gap:9px;padding:9px 20px;
+  border-radius:8px;background:linear-gradient(135deg,var(--gold),var(--gold2));
+  color:var(--black);font-size:0.8rem;font-weight:700;
+  letter-spacing:0.07em;text-transform:uppercase;
+  box-shadow:0 4px 20px rgba(245,166,35,0.5);transition:all 0.3s;
+}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(245,166,35,0.7);}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;}
+.hamburger span{display:block;width:24px;height:2px;background:var(--white);border-radius:2px;transition:all 0.3s;}
+.mob-menu{position:fixed;top:72px;left:0;right:0;z-index:999;background:rgba(6,8,10,0.98);backdrop-filter:blur(24px);border-bottom:1px solid var(--border);padding:24px 5%;display:none;flex-direction:column;gap:4px;}
+.mob-menu.open{display:flex;}
+.mob-menu a{padding:14px 0;font-size:0.95rem;color:var(--text);border-bottom:1px solid var(--border);display:block;transition:color 0.2s;letter-spacing:0.04em;text-transform:uppercase;}
+.mob-menu a:last-child{border-bottom:none;color:var(--gold2);}
+.mob-menu a:hover{color:var(--gold2);}
+
+/* ── UTILITIES ── */
+section{position:relative;z-index:1;}
+.inner{max-width:1220px;margin:0 auto;padding:0 5%;}
+.chip{display:inline-flex;align-items:center;gap:10px;font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold2);margin-bottom:14px;font-weight:600;}
+.chip::before{content:'';width:30px;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold2));display:block;border-radius:2px;}
+.big-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,7vw,6rem);line-height:0.92;margin-bottom:16px;letter-spacing:0.02em;}
+.sec-title{font-family:'Oswald',sans-serif;font-size:clamp(2rem,4vw,3.4rem);font-weight:700;line-height:1.05;margin-bottom:14px;text-transform:uppercase;}
+.sec-sub{font-size:1rem;color:var(--text2);max-width:560px;line-height:1.75;}
+.gold{color:var(--gold2);}
+.blue{color:var(--blue3);}
+.section-head{margin-bottom:60px;}
+.reveal{opacity:0;transform:translateY(32px);transition:opacity 0.75s ease,transform 0.75s ease;}
+.reveal.vis{opacity:1;transform:translateY(0);}
+.d1{transition-delay:0.1s;}.d2{transition-delay:0.18s;}.d3{transition-delay:0.26s;}.d4{transition-delay:0.34s;}.d5{transition-delay:0.42s;}
+
+/* BTNS */
+.btn-gold{display:inline-flex;align-items:center;gap:10px;padding:13px 28px;border-radius:8px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--black);font-weight:700;font-size:0.88rem;letter-spacing:0.06em;text-transform:uppercase;box-shadow:0 6px 24px rgba(245,166,35,0.45);transition:all 0.3s;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;}
+.btn-gold:hover{transform:translateY(-3px);box-shadow:0 12px 36px rgba(245,166,35,0.65);}
+.btn-ghost{display:inline-flex;align-items:center;gap:10px;padding:13px 28px;border-radius:8px;border:1.5px solid rgba(245,166,35,0.3);background:rgba(245,166,35,0.04);color:var(--white);font-weight:600;font-size:0.88rem;letter-spacing:0.06em;text-transform:uppercase;transition:all 0.3s;cursor:pointer;font-family:'DM Sans',sans-serif;}
+.btn-ghost:hover{border-color:var(--gold);background:rgba(245,166,35,0.1);transform:translateY(-3px);}
+.btn-blue{display:inline-flex;align-items:center;gap:10px;padding:13px 28px;border-radius:8px;background:linear-gradient(135deg,var(--blue),var(--blue2));color:var(--white);font-weight:700;font-size:0.88rem;letter-spacing:0.06em;text-transform:uppercase;box-shadow:0 6px 24px rgba(26,58,143,0.5);transition:all 0.3s;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;}
+.btn-blue:hover{transform:translateY(-3px);box-shadow:0 12px 36px rgba(42,101,255,0.65);}
+
+/* ── HERO ── */
+#hero{
+  min-height:100vh;display:flex;align-items:center;
+  padding:88px 5% 70px;
+  background:
+    radial-gradient(ellipse at 75% 20%,rgba(245,166,35,0.1) 0%,transparent 50%),
+    radial-gradient(ellipse at 10% 80%,rgba(26,58,143,0.15) 0%,transparent 45%);
+}
+.hero-inner{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;max-width:1220px;margin:0 auto;width:100%;}
+
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:4px;border:1px solid rgba(245,166,35,0.25);background:rgba(245,166,35,0.08);font-size:0.7rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold2);margin-bottom:20px;font-weight:600;animation:fadein 0.7s ease both;}
+.badge-dot{width:7px;height:7px;border-radius:50%;background:var(--gold);animation:pulse 1.8s infinite;}
+@keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(245,166,35,0.5);}50%{opacity:0.6;box-shadow:0 0 0 6px rgba(245,166,35,0);}}
+
+.hero-title{animation:fadein 0.7s 0.1s ease both;}
+.hero-title .outline{-webkit-text-stroke:2px var(--gold2);color:transparent;}
+.hero-sub{font-size:1.05rem;color:var(--text2);line-height:1.75;margin-bottom:30px;max-width:480px;animation:fadein 0.7s 0.2s ease both;}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:40px;animation:fadein 0.7s 0.3s ease both;}
+.hero-stats{display:flex;gap:0;animation:fadein 0.7s 0.4s ease both;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:rgba(255,255,255,0.02);}
+.hstat{flex:1;padding:16px 20px;text-align:center;border-right:1px solid var(--border);}
+.hstat:last-child{border-right:none;}
+.hstat strong{display:block;font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:var(--white);line-height:1;letter-spacing:0.04em;}
+.hstat span{font-size:0.68rem;color:var(--text2);letter-spacing:0.1em;text-transform:uppercase;}
+
+/* Hero Visual */
+.hero-visual{position:relative;animation:fadein 0.8s 0.2s ease both;}
+.hero-main-card{border-radius:16px;overflow:hidden;border:1px solid var(--border);box-shadow:var(--glow);position:relative;}
+.hero-main-card img{width:100%;height:360px;object-fit:cover;display:block;}
+.hero-main-card::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(6,8,10,0.85) 0%,rgba(6,8,10,0.2) 50%,transparent 100%);}
+.hero-card-badge{position:absolute;bottom:24px;left:24px;z-index:2;background:rgba(6,8,10,0.8);backdrop-filter:blur(14px);border:1px solid rgba(245,166,35,0.3);border-radius:10px;padding:14px 18px;}
+.hero-card-badge strong{display:block;font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:var(--gold2);letter-spacing:0.04em;}
+.hero-card-badge span{font-size:0.72rem;color:var(--text2);letter-spacing:0.1em;text-transform:uppercase;}
+.hero-pill-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;}
+.hero-pill{background:var(--dark2);border:1px solid var(--border);border-radius:10px;padding:14px 16px;display:flex;align-items:center;gap:12px;transition:all 0.3s;}
+.hero-pill:hover{background:var(--cardhov);border-color:var(--gold);transform:translateY(-3px);}
+.hero-pill .pi{width:38px;height:38px;border-radius:8px;background:rgba(245,166,35,0.1);border:1px solid rgba(245,166,35,0.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.hero-pill .pi svg{color:var(--gold2);}
+.hero-pill strong{display:block;font-size:0.83rem;color:var(--white);font-family:'Oswald',sans-serif;font-weight:500;letter-spacing:0.04em;}
+.hero-pill span{font-size:0.7rem;color:var(--text2);}
+
+@keyframes fadein{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+
+/* ── TICKER ── */
+.ticker-wrap{overflow:hidden;padding:14px 0;background:var(--dark2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);position:relative;z-index:2;}
+.ticker-inner{display:flex;animation:tick 30s linear infinite;}
+.t-item{display:inline-flex;align-items:center;gap:14px;white-space:nowrap;padding:0 40px;font-family:'Oswald',sans-serif;font-size:0.88rem;font-weight:500;color:var(--text2);letter-spacing:0.14em;text-transform:uppercase;}
+.t-item .dot{width:5px;height:5px;border-radius:50%;background:var(--gold);flex-shrink:0;}
+@keyframes tick{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+
+/* ── ABOUT ── */
+#about{padding:110px 0;background:var(--dark);}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.about-img-wrap{position:relative;}
+.about-main-img{border-radius:14px;overflow:hidden;border:1px solid var(--border);box-shadow:var(--glow);}
+.about-main-img img{width:100%;height:400px;object-fit:cover;}
+.about-secondary{position:absolute;bottom:-28px;right:-28px;width:210px;border-radius:12px;overflow:hidden;border:3px solid var(--dark);box-shadow:0 10px 40px rgba(0,0,0,0.7);}
+.about-secondary img{width:100%;height:148px;object-fit:cover;}
+.about-float{position:absolute;top:24px;left:-24px;background:linear-gradient(135deg,var(--gold),var(--gold2));border-radius:10px;padding:16px 20px;box-shadow:var(--glow);animation:bob 3.5s ease-in-out infinite;}
+@keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+.about-float strong{display:block;font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:var(--black);line-height:1;}
+.about-float span{font-size:0.68rem;color:rgba(0,0,0,0.65);text-transform:uppercase;letter-spacing:0.1em;}
+.about-content p{color:var(--text2);line-height:1.8;margin-bottom:18px;font-size:0.97rem;}
+.about-grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:26px 0;}
+.about-card{display:flex;align-items:flex-start;gap:12px;background:var(--dark2);border:1px solid var(--border);border-radius:10px;padding:16px;transition:all 0.3s;}
+.about-card:hover{background:var(--cardhov);border-color:var(--gold);transform:translateY(-3px);}
+.about-card .aci{width:36px;height:36px;border-radius:7px;background:rgba(245,166,35,0.1);border:1px solid rgba(245,166,35,0.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.about-card .aci svg{color:var(--gold2);}
+.about-card strong{display:block;font-size:0.86rem;color:var(--white);margin-bottom:2px;font-family:'Oswald',sans-serif;font-weight:500;}
+.about-card span{font-size:0.76rem;color:var(--text2);}
+
+/* ── SERVICES MARQUEE STRIP ── */
+.services-strip{padding:60px 0;background:var(--black);border-top:1px solid var(--border);border-bottom:1px solid var(--border);overflow:hidden;position:relative;z-index:1;}
+.services-strip::before,.services-strip::after{content:'';position:absolute;top:0;bottom:0;width:120px;z-index:2;pointer-events:none;}
+.services-strip::before{left:0;background:linear-gradient(to right,var(--black),transparent);}
+.services-strip::after{right:0;background:linear-gradient(to left,var(--black),transparent);}
+.svc-scroll{display:flex;gap:16px;animation:scroll-svc 28s linear infinite;}
+.svc-card{flex-shrink:0;background:var(--dark2);border:1px solid var(--border);border-radius:12px;padding:20px 26px;display:flex;align-items:center;gap:14px;white-space:nowrap;transition:border-color 0.3s;}
+.svc-card:hover{border-color:rgba(245,166,35,0.4);}
+.svc-card .sicon{width:42px;height:42px;border-radius:9px;background:rgba(245,166,35,0.1);border:1px solid rgba(245,166,35,0.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.svc-card .sicon svg{color:var(--gold2);}
+.svc-card strong{font-family:'Oswald',sans-serif;font-size:0.95rem;color:var(--white);letter-spacing:0.04em;font-weight:500;}
+@keyframes scroll-svc{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+
+/* ── SERVICES GRID ── */
+#services{padding:110px 0;background:var(--dark);}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.svc-big{
+  background:var(--dark2);border:1px solid var(--border);border-radius:14px;
+  padding:34px;transition:all 0.45s;cursor:default;position:relative;overflow:hidden;
+}
+.svc-big::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold2));transform:scaleX(0);transition:transform 0.45s;transform-origin:left;}
+.svc-big:hover{background:var(--cardhov);border-color:var(--borderhov);transform:translateY(-6px);box-shadow:var(--glow);}
+.svc-big:hover::before{transform:scaleX(1);}
+.svc-num{font-family:'Bebas Neue',sans-serif;font-size:4.5rem;color:rgba(245,166,35,0.07);line-height:1;margin-bottom:8px;}
+.svc-ico{width:54px;height:54px;border-radius:12px;background:rgba(245,166,35,0.08);border:1px solid rgba(245,166,35,0.18);display:flex;align-items:center;justify-content:center;margin-bottom:18px;transition:all 0.3s;}
+.svc-big:hover .svc-ico{background:rgba(245,166,35,0.18);box-shadow:0 0 20px rgba(245,166,35,0.3);}
+.svc-ico svg{color:var(--gold2);}
+.svc-big h3{font-size:1.15rem;margin-bottom:10px;text-transform:uppercase;letter-spacing:0.04em;}
+.svc-big p{font-size:0.85rem;color:var(--text2);line-height:1.7;}
+.svc-tag{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-size:0.73rem;color:var(--gold2);font-weight:600;letter-spacing:0.08em;text-transform:uppercase;}
+.svc-tag svg{color:var(--gold2);}
+
+/* ── EMERGENCY ── */
+#emergency{
+  padding:90px 0;position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#0a1628 0%,var(--blue) 40%,#1a3a8f 70%,var(--dark2) 100%);
+}
+#emergency::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,rgba(245,166,35,0.12) 0%,transparent 60%);pointer-events:none;}
+.emg-inner{max-width:1220px;margin:0 auto;padding:0 5%;display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;position:relative;}
+.emg-live{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:4px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);font-size:0.7rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--white);margin-bottom:18px;font-weight:700;}
+.live-pulse{width:8px;height:8px;border-radius:50%;background:var(--gold);animation:pulse 1.2s infinite;}
+.emg-inner h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,5vw,4.5rem);color:var(--white);line-height:0.95;margin-bottom:18px;letter-spacing:0.02em;}
+.emg-inner p{color:rgba(255,255,255,0.75);line-height:1.75;margin-bottom:28px;}
+.emg-list{display:flex;flex-direction:column;gap:12px;}
+.emg-li{display:flex;align-items:center;gap:12px;color:rgba(255,255,255,0.85);font-size:0.9rem;}
+.emg-li svg{flex-shrink:0;color:var(--gold2);}
+.emg-cta-box{background:rgba(255,255,255,0.06);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.15);border-radius:16px;padding:40px;text-align:center;}
+.emg-cta-box h3{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--white);margin-bottom:6px;letter-spacing:0.04em;}
+.emg-cta-box p{font-size:0.84rem;color:rgba(255,255,255,0.65);margin-bottom:22px;}
+.emg-phone{font-family:'Bebas Neue',sans-serif;font-size:3rem;color:var(--gold2);display:block;margin-bottom:20px;letter-spacing:0.04em;text-shadow:0 0 30px rgba(245,166,35,0.5);}
+.btn-cta-white{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:14px;border-radius:9px;background:var(--white);color:var(--blue);font-weight:800;font-size:0.88rem;letter-spacing:0.07em;text-transform:uppercase;border:none;cursor:pointer;transition:all 0.3s;font-family:'DM Sans',sans-serif;box-shadow:0 6px 24px rgba(0,0,0,0.25);}
+.btn-cta-white:hover{transform:translateY(-2px);box-shadow:0 12px 36px rgba(0,0,0,0.35);}
+
+/* ── WHY US ── */
+#why{padding:110px 0;background:var(--black);}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.why-card{background:var(--dark2);border:1px solid var(--border);border-radius:14px;padding:34px;transition:all 0.4s;cursor:default;position:relative;overflow:hidden;}
+.why-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--blue),var(--gold));transform:scaleX(0);transition:transform 0.4s;transform-origin:left;}
+.why-card:hover{background:var(--cardhov);border-color:var(--borderhov);transform:translateY(-6px);box-shadow:var(--glow);}
+.why-card:hover::after{transform:scaleX(1);}
+.why-n{font-family:'Bebas Neue',sans-serif;font-size:5rem;color:rgba(245,166,35,0.06);line-height:1;margin-bottom:6px;}
+.why-ico{width:52px;height:52px;border-radius:11px;background:rgba(245,166,35,0.08);border:1px solid rgba(245,166,35,0.18);display:flex;align-items:center;justify-content:center;margin-bottom:18px;transition:all 0.3s;}
+.why-card:hover .why-ico{background:rgba(245,166,35,0.18);box-shadow:0 0 20px rgba(245,166,35,0.25);}
+.why-ico svg{color:var(--gold2);}
+.why-card h3{font-size:1.1rem;margin-bottom:10px;text-transform:uppercase;letter-spacing:0.04em;}
+.why-card p{font-size:0.85rem;color:var(--text2);line-height:1.7;}
+
+/* ── PACKAGES ── */
+#packages{padding:110px 0;background:var(--dark);}
+.pkg-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
+.pkg{background:var(--dark3);border:1px solid var(--border);border-radius:14px;padding:28px 22px;text-align:center;transition:all 0.45s;cursor:default;position:relative;overflow:hidden;}
+.pkg:hover{transform:translateY(-8px);border-color:var(--gold);box-shadow:var(--glow);}
+.pkg.pop{border-color:rgba(245,166,35,0.4);background:rgba(245,166,35,0.04);}
+.pkg-ribbon{position:absolute;top:0;left:0;right:0;background:linear-gradient(90deg,var(--gold),var(--gold2));padding:7px;font-size:0.68rem;font-weight:700;color:var(--black);letter-spacing:0.12em;text-transform:uppercase;font-family:'Oswald',sans-serif;}
+.pkg-icon{margin:8px 0 16px;display:flex;justify-content:center;}
+.pkg-icon svg{color:var(--gold2);}
+.pkg h3{font-size:1.1rem;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;}
+.pkg-sub{font-size:0.77rem;color:var(--text2);margin-bottom:16px;}
+.pkg-price{font-family:'Bebas Neue',sans-serif;font-size:2.4rem;color:var(--white);margin:14px 0 4px;letter-spacing:0.02em;}
+.pkg-price sup{font-size:1.1rem;vertical-align:top;margin-top:6px;color:var(--gold2);}
+.pkg-note{font-size:0.73rem;color:var(--text2);margin-bottom:20px;}
+.pkg-feats{list-style:none;text-align:left;margin-bottom:22px;}
+.pkg-feats li{display:flex;align-items:center;gap:9px;font-size:0.8rem;color:var(--text2);padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.04);}
+.pkg-feats li svg{color:var(--gold);flex-shrink:0;}
+.pkg-btn{width:100%;padding:11px;border-radius:8px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--black);font-size:0.82rem;font-weight:700;border:none;cursor:pointer;transition:all 0.3s;font-family:'DM Sans',sans-serif;box-shadow:0 4px 16px rgba(245,166,35,0.35);letter-spacing:0.06em;text-transform:uppercase;}
+.pkg-btn:hover{box-shadow:0 8px 28px rgba(245,166,35,0.6);transform:translateY(-2px);}
+
+/* ── GALLERY ── */
+#gallery{padding:110px 0;background:var(--black);}
+.gallery-grid{display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:auto;gap:14px;}
+.gi{border-radius:12px;overflow:hidden;position:relative;cursor:pointer;border:1px solid var(--border);}
+.gi:nth-child(1){grid-column:span 7;grid-row:span 2;}
+.gi:nth-child(2){grid-column:span 5;}
+.gi:nth-child(3){grid-column:span 5;}
+.gi:nth-child(4){grid-column:span 4;}
+.gi:nth-child(5){grid-column:span 4;}
+.gi:nth-child(6){grid-column:span 4;}
+.gi img{width:100%;height:100%;object-fit:cover;min-height:200px;transition:transform 0.55s;display:block;}
+.gi:nth-child(1) img{min-height:440px;}
+.gi:hover img{transform:scale(1.06);}
+.gi-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(6,8,10,0.88) 0%,rgba(6,8,10,0.1) 55%,transparent 100%);opacity:0;transition:opacity 0.35s;}
+.gi:hover .gi-ov{opacity:1;}
+.gi-cap{position:absolute;bottom:0;left:0;right:0;padding:20px;transform:translateY(10px);transition:transform 0.35s,opacity 0.35s;opacity:0;}
+.gi:hover .gi-cap{transform:translateY(0);opacity:1;}
+.gi-cap strong{display:block;font-family:'Oswald',sans-serif;font-size:1.05rem;font-weight:600;color:var(--white);text-transform:uppercase;letter-spacing:0.06em;}
+.gi-cap span{font-size:0.77rem;color:var(--gold2);}
+
+/* ── HOW IT WORKS ── */
+#how{padding:110px 0;background:var(--dark);}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;}
+.steps::before{content:'';position:absolute;top:38px;left:12%;right:12%;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);z-index:0;}
+.step{text-align:center;padding:0 24px;position:relative;z-index:1;}
+.step-ring{width:76px;height:76px;border-radius:50%;margin:0 auto 22px;background:var(--dark3);border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:var(--gold2);letter-spacing:0.04em;transition:all 0.4s;position:relative;}
+.step:hover .step-ring{border-color:var(--gold);box-shadow:0 0 0 10px rgba(245,166,35,0.07),var(--glow);transform:scale(1.1);}
+.step-sn{transition:opacity 0.3s;}
+.step-si{position:absolute;opacity:0;transition:opacity 0.3s;}
+.step:hover .step-sn{opacity:0;}
+.step:hover .step-si{opacity:1;}
+.step h3{font-size:1rem;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:10px;}
+.step p{font-size:0.83rem;color:var(--text2);line-height:1.65;}
+
+/* ── REVIEWS ── */
+#testimonials{padding:110px 0;background:var(--black);}
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.rev{background:var(--dark2);border:1px solid var(--border);border-radius:14px;padding:30px;transition:all 0.4s;cursor:default;position:relative;overflow:hidden;}
+.rev::before{content:'\201C';position:absolute;top:-14px;right:18px;font-family:'Bebas Neue',sans-serif;font-size:9rem;color:rgba(245,166,35,0.05);pointer-events:none;line-height:1;}
+.rev:hover{background:var(--cardhov);border-color:var(--borderhov);transform:translateY(-6px);box-shadow:var(--glow);}
+.stars{display:flex;gap:4px;margin-bottom:14px;}
+.stars svg{color:#f5a623;}
+.rev-text{font-size:0.9rem;color:var(--text2);line-height:1.75;margin-bottom:20px;font-style:italic;}
+.rev-auth{display:flex;align-items:center;gap:12px;}
+.rev-av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold2));display:flex;align-items:center;justify-content:center;font-family:'Oswald',sans-serif;font-weight:600;font-size:1rem;color:var(--black);flex-shrink:0;box-shadow:0 0 14px rgba(245,166,35,0.4);}
+.rev-info strong{display:block;font-size:0.88rem;color:var(--white);}
+.rev-info span{font-size:0.74rem;color:var(--gold2);}
+
+/* ── BOREHOLE HIGHLIGHT ── */
+#borehole{padding:90px 0;background:var(--dark);position:relative;overflow:hidden;}
+#borehole::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 80% 50%,rgba(26,58,143,0.15) 0%,transparent 60%);}
+.bore-inner{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;}
+.bore-feature{display:flex;align-items:flex-start;gap:16px;padding:18px;background:var(--dark3);border:1px solid var(--border);border-radius:12px;margin-bottom:14px;transition:all 0.3s;}
+.bore-feature:hover{background:rgba(26,58,143,0.1);border-color:rgba(42,101,255,0.3);transform:translateX(6px);}
+.bore-feature .bfi{width:48px;height:48px;border-radius:10px;background:rgba(26,58,143,0.2);border:1px solid rgba(42,101,255,0.3);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.bore-feature .bfi svg{color:var(--blue3);}
+.bore-feature strong{display:block;font-family:'Oswald',sans-serif;font-size:0.95rem;color:var(--white);margin-bottom:3px;}
+.bore-feature span{font-size:0.8rem;color:var(--text2);line-height:1.55;}
+.bore-img{border-radius:14px;overflow:hidden;border:1px solid rgba(26,58,143,0.3);box-shadow:var(--blueglow);}
+.bore-img img{width:100%;height:420px;object-fit:cover;}
+
+/* ── SERVICE AREAS ── */
+#areas{padding:110px 0;background:var(--dark2);}
+.areas-layout{display:grid;grid-template-columns:1fr 2fr;gap:70px;align-items:start;}
+.areas-g{margin-bottom:30px;}
+.areas-g-label{font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold2);margin-bottom:14px;font-weight:700;display:flex;align-items:center;gap:10px;}
+.areas-g-label::after{content:'';flex:1;height:1px;background:var(--border);}
+.areas-tags{display:flex;flex-wrap:wrap;gap:9px;}
+.atag{display:inline-block;padding:7px 15px;border-radius:6px;border:1px solid var(--border);background:var(--card);font-size:0.8rem;color:var(--text2);transition:all 0.22s;cursor:default;white-space:nowrap;}
+.atag:hover{background:rgba(245,166,35,0.1);border-color:var(--gold);color:var(--gold2);transform:translateY(-2px);}
+
+/* ── CALCULATOR ── */
+#calculator{padding:110px 0;background:var(--black);}
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start;}
+.calc-info p{color:var(--text2);line-height:1.8;margin-bottom:20px;font-size:0.97rem;}
+.calc-bens{display:flex;flex-direction:column;gap:12px;margin-top:28px;}
+.cben{display:flex;align-items:center;gap:12px;padding:15px 18px;background:var(--dark2);border:1px solid var(--border);border-radius:10px;transition:all 0.3s;}
+.cben:hover{background:var(--cardhov);border-color:var(--gold);}
+.cben svg{color:var(--gold2);flex-shrink:0;}
+.cben span{font-size:0.87rem;color:var(--text);}
+.calc-box{background:var(--dark2);border:1px solid var(--border);border-radius:16px;padding:36px;box-shadow:var(--glow);}
+.calc-box h3{font-size:1.5rem;text-transform:uppercase;margin-bottom:5px;}
+.calc-box > p{font-size:0.82rem;color:var(--text2);margin-bottom:26px;}
+.cf{margin-bottom:20px;}
+.cf label{display:flex;justify-content:space-between;align-items:center;font-size:0.77rem;color:var(--text2);margin-bottom:9px;letter-spacing:0.07em;text-transform:uppercase;}
+.cf label span{color:var(--gold2);font-weight:700;font-family:'Bebas Neue',sans-serif;font-size:1.1rem;}
+input[type=range]{width:100%;-webkit-appearance:none;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--gold) 0%,var(--dark5) 0%);outline:none;cursor:pointer;}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold2));box-shadow:0 0 12px rgba(245,166,35,0.6);cursor:pointer;transition:box-shadow 0.2s;}
+input[type=range]::-webkit-slider-thumb:hover{box-shadow:0 0 20px rgba(245,166,35,0.9);}
+.cresults{background:var(--dark3);border-radius:10px;padding:22px;margin-top:8px;}
+.cr-title{font-size:0.7rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--text2);margin-bottom:16px;}
+.cr-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid rgba(255,255,255,0.05);}
+.cr-row:last-child{border-bottom:none;padding-top:16px;margin-top:8px;}
+.cr-row span{font-size:0.82rem;color:var(--text2);}
+.cr-row strong{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;font-weight:400;color:var(--white);letter-spacing:0.02em;}
+.cr-row.hl strong{color:var(--gold2);font-size:1.7rem;}
+
+/* ── CTA BAND ── */
+#contact{padding:90px 5%;background:var(--dark);border-top:1px solid var(--border);position:relative;overflow:hidden;z-index:1;}
+#contact::before{content:'';position:absolute;top:0;right:0;bottom:0;width:55%;background:radial-gradient(ellipse at right center,rgba(245,166,35,0.1) 0%,transparent 65%);pointer-events:none;}
+.contact-inner{max-width:1220px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;position:relative;}
+.contact-inner h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,4.5vw,4rem);line-height:0.95;margin-bottom:14px;letter-spacing:0.02em;}
+.contact-inner > div > p{color:var(--text2);line-height:1.75;margin-bottom:30px;}
+.cta-btns{display:flex;gap:14px;flex-wrap:wrap;}
+.info-list{margin-top:30px;display:flex;flex-direction:column;gap:10px;}
+.inf{display:flex;align-items:center;gap:12px;font-size:0.86rem;color:var(--text2);}
+.inf svg{color:var(--gold2);flex-shrink:0;}
+.form-box{background:var(--dark2);border:1px solid var(--border);border-radius:16px;padding:36px;box-shadow:var(--glow);}
+.form-box h3{font-size:1.4rem;text-transform:uppercase;margin-bottom:5px;}
+.form-box > p{font-size:0.82rem;color:var(--text2);margin-bottom:22px;}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.fg{margin-bottom:15px;}
+.fg label{display:block;font-size:0.71rem;color:var(--text2);margin-bottom:7px;letter-spacing:0.09em;text-transform:uppercase;}
+.fg input,.fg textarea,.fg select{width:100%;padding:12px 15px;border-radius:8px;background:rgba(255,255,255,0.035);border:1px solid var(--border);color:var(--white);font-size:0.87rem;font-family:'DM Sans',sans-serif;transition:all 0.3s;outline:none;}
+.fg input::placeholder,.fg textarea::placeholder{color:var(--text2);}
+.fg input:focus,.fg textarea:focus,.fg select:focus{border-color:var(--gold);background:rgba(245,166,35,0.04);box-shadow:0 0 0 3px rgba(245,166,35,0.1);}
+.fg textarea{resize:vertical;min-height:88px;}
+.fg select{appearance:none;cursor:pointer;}
+.fg select option{background:var(--dark2);}
+.btn-form{width:100%;padding:14px;border-radius:9px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--black);font-size:0.9rem;font-weight:700;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;box-shadow:0 6px 24px rgba(245,166,35,0.45);transition:all 0.3s;display:flex;align-items:center;justify-content:center;gap:10px;letter-spacing:0.08em;text-transform:uppercase;}
+.btn-form:hover{transform:translateY(-2px);box-shadow:0 12px 36px rgba(245,166,35,0.65);}
+
+/* ── FAQ ── */
+#faq{padding:110px 0;background:var(--dark2);}
+.faq-wrap{max-width:940px;margin:0 auto;display:flex;flex-direction:column;gap:12px;}
+.faq-item{background:var(--dark3);border:1px solid var(--border);border-radius:10px;overflow:hidden;transition:all 0.3s;}
+.faq-item:hover{border-color:rgba(245,166,35,0.25);}
+.faq-item.open{border-color:rgba(245,166,35,0.4);}
+.faq-q{width:100%;padding:20px 24px;text-align:left;background:none;border:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;font-family:'Oswald',sans-serif;font-size:1.05rem;font-weight:500;color:var(--white);text-transform:uppercase;letter-spacing:0.04em;transition:color 0.2s;}
+.faq-q:hover{color:var(--gold2);}
+.faq-item.open .faq-q{color:var(--gold2);}
+.faq-arr{width:28px;height:28px;border-radius:6px;background:rgba(245,166,35,0.08);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all 0.3s;}
+.faq-arr svg{color:var(--gold2);transition:transform 0.3s;}
+.faq-item.open .faq-arr{background:var(--gold);}
+.faq-item.open .faq-arr svg{transform:rotate(180deg);color:var(--black);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height 0.4s ease,padding 0.3s;padding:0 24px;font-size:0.88rem;color:var(--text2);line-height:1.75;}
+.faq-item.open .faq-a{max-height:300px;padding:0 24px 20px;}
+
+/* ── BRANDS ── */
+#brands{padding:60px 0;background:var(--black);border-top:1px solid var(--border);}
+.brands-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center;}
+.brand-p{padding:11px 26px;border-radius:7px;border:1px solid var(--border);background:var(--card);font-family:'Oswald',sans-serif;font-weight:500;font-size:0.95rem;color:var(--text2);letter-spacing:0.1em;text-transform:uppercase;transition:all 0.3s;cursor:default;}
+.brand-p:hover{color:var(--white);border-color:var(--gold);background:rgba(245,166,35,0.07);transform:translateY(-3px);}
+
+/* ── FOOTER ── */
+footer{background:var(--dark);border-top:1px solid var(--border);padding:70px 5% 30px;position:relative;z-index:1;}
+.foot-grid{display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr;gap:44px;margin-bottom:50px;}
+.foot-brand p{font-size:0.84rem;color:var(--text2);line-height:1.75;margin:16px 0 20px;}
+.foot-col h4{font-size:0.69rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--white);margin-bottom:18px;font-weight:700;}
+.foot-col ul{list-style:none;}
+.foot-col ul li{margin-bottom:10px;}
+.foot-col ul li a{font-size:0.83rem;color:var(--text2);transition:color 0.2s;display:flex;align-items:center;gap:7px;}
+.foot-col ul li a:hover{color:var(--gold2);}
+.foot-social{display:flex;gap:10px;margin-top:18px;}
+.soc{width:40px;height:40px;border-radius:8px;border:1px solid var(--border);background:var(--card);display:flex;align-items:center;justify-content:center;transition:all 0.3s;cursor:pointer;text-decoration:none;}
+.soc:hover{background:rgba(245,166,35,0.12);border-color:var(--gold);transform:translateY(-3px);}
+.soc svg{color:var(--text2);}
+.soc:hover svg{color:var(--gold2);}
+.foot-bottom{border-top:1px solid var(--border);padding-top:24px;display:flex;align-items:center;justify-content:space-between;font-size:0.79rem;color:var(--text2);flex-wrap:wrap;gap:10px;}
+.foot-bottom a{color:var(--gold2);transition:color 0.2s;}
+
+/* ── 24/7 FLOAT ── */
+.wa-btn{position:fixed;bottom:28px;right:28px;z-index:999;width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,#25d366,#128c7e);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 26px rgba(37,211,102,0.55);animation:bob 3.5s ease-in-out infinite;transition:transform 0.3s,box-shadow 0.3s;text-decoration:none;}
+.wa-btn:hover{transform:scale(1.12) !important;box-shadow:0 12px 36px rgba(37,211,102,0.8);}
+.wa-btn::after{content:'Chat Now';position:absolute;right:68px;background:var(--dark2);border:1px solid var(--border);color:var(--white);font-size:0.74rem;font-family:'DM Sans',sans-serif;padding:5px 13px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity 0.3s;}
+.wa-btn:hover::after{opacity:1;}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  .hero-inner,.about-grid,.emg-inner,.calc-grid,.contact-inner,.bore-inner{grid-template-columns:1fr;}
+  .hero-visual,.about-secondary{display:none;}
+  .services-grid,.why-grid,.rev-grid{grid-template-columns:1fr 1fr;}
+  .pkg-grid{grid-template-columns:1fr 1fr;}
+  .gallery-grid{grid-template-columns:1fr 1fr;}
+  .gi:nth-child(1){grid-column:span 2;grid-row:span 1;}
+  .gi:nth-child(1) img{min-height:260px;}
+  .gi:nth-child(n){grid-column:span 1;}
+  .steps{grid-template-columns:1fr 1fr;gap:30px;}
+  .steps::before{display:none;}
+  .areas-layout{grid-template-columns:1fr;}
+  .foot-grid{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:768px){
+  .nav-links,.nav-cta{display:none;}
+  .hamburger{display:flex;}
+  nav{padding:0 4%;}
+  .services-grid,.why-grid,.rev-grid,.pkg-grid{grid-template-columns:1fr;}
+  .gallery-grid{grid-template-columns:1fr;display:flex;flex-direction:column;}
+  .gi:nth-child(1) img{min-height:220px;}
+  .steps{grid-template-columns:1fr;}
+  .hstat{padding:12px 10px;}
+  .frow{grid-template-columns:1fr;}
+  .about-grid2{grid-template-columns:1fr;}
+  .foot-grid{grid-template-columns:1fr;}
+  #hero{padding:88px 4% 60px;}
+  .inner{padding:0 4%;}
+}
+</style>
+</head>
+<body>
+
+<div class="glow-orb1"></div>
+<div class="glow-orb2"></div>
+<div class="glow-orb3"></div>
+
+<!-- WA FLOAT -->
+<a href="https://wa.me/263778890006" class="wa-btn" target="_blank" rel="noopener">
+  <svg viewBox="0 0 24 24" fill="currentColor" style="width:28px;height:28px;color:#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.555 4.116 1.528 5.845L.057 23.428a.5.5 0 00.614.614l5.583-1.471A11.943 11.943 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.96 0-3.793-.5-5.39-1.376l-.387-.22-4.01 1.057 1.057-4.01-.22-.387A9.94 9.94 0 012 12c0-5.514 4.486-10 10-10s10 4.486 10 10-4.486 10-10 10z"/></svg>
+</a>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#hero" class="logo">
+    <div class="logo-badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:22px;height:22px;color:#000"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+    </div>
+    <div class="logo-text">
+      <span class="t1">Twenty4_7evenn</span>
+      <span class="t2">Electricals &amp; Solar — Zimbabwe</span>
+    </div>
+  </a>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#packages">Packages</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#testimonials">Reviews</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a href="tel:+263778890006" class="nav-cta">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+    +263 778 890 006
+  </a>
+  <div class="hamburger" id="ham" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="mob-menu" id="mobMenu">
+  <a href="#about" onclick="toggleMenu()">About</a>
+  <a href="#services" onclick="toggleMenu()">Services</a>
+  <a href="#packages" onclick="toggleMenu()">Packages</a>
+  <a href="#gallery" onclick="toggleMenu()">Gallery</a>
+  <a href="#testimonials" onclick="toggleMenu()">Reviews</a>
+  <a href="#contact" onclick="toggleMenu()">Contact</a>
+  <a href="tel:+263778890006">Call +263 778 890 006</a>
+</div>
+
+<!-- ══ HERO ══ -->
+<section id="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge"><span class="badge-dot"></span>Available 24 / 7 — Zimbabwe</div>
+      <h1 class="big-title hero-title">We're Ready<br>To Help <span class="outline">You.</span></h1>
+      <p class="hero-sub">Twenty4_7evenn is Zimbabwe's trusted name in solar, electrical, and borehole installations. From your home to your business — we get the job done, day or night.</p>
+      <div class="hero-btns">
+        <a href="https://wa.me/263778890006" class="btn-gold" target="_blank">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          Get Free Quote
+        </a>
+        <a href="#services" class="btn-ghost">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+          Our Services
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat"><strong>24/7</strong><span>Available</span></div>
+        <div class="hstat"><strong>100+</strong><span>Installs</span></div>
+        <div class="hstat"><strong>4</strong><span>Services</span></div>
+        <div class="hstat"><strong>ZW</strong><span>Nationwide</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-main-card">
+        <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=700&q=80" alt="Solar installation">
+        <div class="hero-card-badge">
+          <strong>24/7 Service</strong>
+          <span>Always on call — Zimbabwe</span>
+        </div>
+      </div>
+      <div class="hero-pill-row">
+        <div class="hero-pill">
+          <div class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+          <div><strong>Solar Systems</strong><span>Panels, inverters, batteries</span></div>
+        </div>
+        <div class="hero-pill">
+          <div class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93A10 10 0 010 12h2M12 2v2M20.49 7.5h-1.8M20.49 16.5h-1.8M12 20v2M3.51 16.5H5.3M3.51 7.5H5.3"/></svg></div>
+          <div><strong>Electrical Work</strong><span>Certified installations</span></div>
+        </div>
+        <div class="hero-pill">
+          <div class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px"><path d="M12 2v4M12 18v4M5 5l2.8 2.8M16.2 16.2L19 19M2 12h4M18 12h4M5 19l2.8-2.8M16.2 7.8L19 5"/></svg></div>
+          <div><strong>Borehole Pumps</strong><span>Installation & pump supply</span></div>
+        </div>
+        <div class="hero-pill">
+          <div class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg></div>
+          <div><strong>Troubleshooting</strong><span>Fast fault diagnosis</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-inner">
+    <div class="t-item"><span class="dot"></span>Solar Installation</div>
+    <div class="t-item"><span class="dot"></span>Solar Maintenance</div>
+    <div class="t-item"><span class="dot"></span>Electrical Installation</div>
+    <div class="t-item"><span class="dot"></span>Borehole Installation</div>
+    <div class="t-item"><span class="dot"></span>Troubleshooting</div>
+    <div class="t-item"><span class="dot"></span>Emergency Service</div>
+    <div class="t-item"><span class="dot"></span>Battery Systems</div>
+    <div class="t-item"><span class="dot"></span>Inverter Supply</div>
+    <div class="t-item"><span class="dot"></span>Available 24/7</div>
+    <div class="t-item"><span class="dot"></span>Nationwide Zimbabwe</div>
+    <div class="t-item"><span class="dot"></span>Solar Installation</div>
+    <div class="t-item"><span class="dot"></span>Solar Maintenance</div>
+    <div class="t-item"><span class="dot"></span>Electrical Installation</div>
+    <div class="t-item"><span class="dot"></span>Borehole Installation</div>
+    <div class="t-item"><span class="dot"></span>Troubleshooting</div>
+    <div class="t-item"><span class="dot"></span>Emergency Service</div>
+    <div class="t-item"><span class="dot"></span>Battery Systems</div>
+    <div class="t-item"><span class="dot"></span>Inverter Supply</div>
+    <div class="t-item"><span class="dot"></span>Available 24/7</div>
+    <div class="t-item"><span class="dot"></span>Nationwide Zimbabwe</div>
+  </div>
+</div>
+
+<!-- ══ ABOUT ══ -->
+<section id="about">
+  <div class="inner">
+    <div class="about-grid">
+      <div class="about-img-wrap reveal">
+        <div class="about-main-img"><img src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?w=700&q=80" alt="Installation team"></div>
+        <div class="about-secondary"><img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=400&q=80" alt="Technician at work"></div>
+        <div class="about-float"><strong>24/7</strong><span>Always On Call</span></div>
+      </div>
+      <div class="reveal d2">
+        <div class="chip">About Us</div>
+        <h2 class="sec-title">We Specialize In<br><span class="gold">Electrical & Solar</span></h2>
+        <p>Twenty4_7evenn was built with one mission: to be the most reliable electrical and solar company in Zimbabwe. We show up when others don't — nights, weekends, and holidays — because power outages don't keep business hours.</p>
+        <p>Our certified technicians bring expertise across solar systems, electrical wiring, borehole installation, and fault diagnosis. Whether you need a full off-grid system or an urgent repair, we handle it with speed and precision.</p>
+        <div class="about-grid2">
+          <div class="about-card">
+            <div class="aci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+            <div><strong>24/7 Response</strong><span>We never close</span></div>
+          </div>
+          <div class="about-card">
+            <div class="aci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+            <div><strong>Certified Team</strong><span>Qualified electricians</span></div>
+          </div>
+          <div class="about-card">
+            <div class="aci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+            <div><strong>Guaranteed Work</strong><span>Quality assured</span></div>
+          </div>
+          <div class="about-card">
+            <div class="aci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div>
+            <div><strong>After-Sales Care</strong><span>Ongoing support</span></div>
+          </div>
+        </div>
+        <a href="https://wa.me/263778890006" class="btn-gold" target="_blank">Talk to Our Team</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES SCROLL STRIP -->
+<div class="services-strip">
+  <div class="svc-scroll">
+    <div class="svc-card"><div class="sicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div><strong>Solar Installation</strong></div>
+    <div class="svc-card"><div class="sicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg></div><strong>Electrical Maintenance</strong></div>
+    <div class="svc-card"><div class="sicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px"><path d="M12 2v4M12 18v4"/><circle cx="12" cy="12" r="4"/></svg></div><strong>Borehole Pumps</strong></div>
+    <div class="svc-card"><div class="sicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px"><rect x="1" y="6" width="18" height="12" rx="2"/><line x1="23" y1="13" x2="23" y2="11"/></svg></div><strong>Battery Systems</strong></div>
+    <div class="svc-card"><div class="sicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><strong>24/7 Emergency</strong></div>
+    <div class="svc-card"><div class="sicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div><strong>Troubleshooting</strong></div>
+    <div class="svc-card"><div class="sicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="12" x2="22" y2="12"/></svg></div><strong>Inverter Supply</strong></div>
+    <div class="svc-card"><div class="sicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div><strong>Solar Installation</strong></div>
+    <div class="svc-card"><div class="sicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg></div><strong>Electrical Maintenance</strong></div>
+    <div class="svc-card"><div class="sicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px"><path d="M12 2v4M12 18v4"/><circle cx="12" cy="12" r="4"/></svg></div><strong>Borehole Pumps</strong></div>
+    <div class="svc-card"><div class="sicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px"><rect x="1" y="6" width="18" height="12" rx="2"/><line x1="23" y1="13" x2="23" y2="11"/></svg></div><strong>Battery Systems</strong></div>
+    <div class="svc-card"><div class="sicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><strong>24/7 Emergency</strong></div>
+    <div class="svc-card"><div class="sicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div><strong>Troubleshooting</strong></div>
+    <div class="svc-card"><div class="sicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="12" x2="22" y2="12"/></svg></div><strong>Inverter Supply</strong></div>
+  </div>
+</div>
+
+<!-- ══ SERVICES ══ -->
+<section id="services">
+  <div class="inner">
+    <div class="section-head reveal" style="text-align:center;">
+      <div class="chip" style="justify-content:center;">What We Do</div>
+      <h2 class="sec-title">Our Core <span class="gold">Services</span></h2>
+      <p class="sec-sub" style="margin:0 auto;">Four specialist services. One certified team. We cover everything your home or business needs for power security in Zimbabwe.</p>
+    </div>
+    <div class="services-grid">
+      <div class="svc-big reveal d1">
+        <div class="svc-num">01</div>
+        <div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:24px;height:24px"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+        <h3>Solar Installation & Maintenance</h3>
+        <p>Full turnkey solar system design, supply, and installation. We handle panels, hybrid inverters, lithium batteries, and Wi-Fi monitoring systems for homes and businesses of all sizes.</p>
+        <div class="svc-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:12px;height:12px"><polyline points="5 12 12 5 19 12"/><polyline points="5 19 12 12 19 19"/></svg>Residential & Commercial</div>
+      </div>
+      <div class="svc-big reveal d2">
+        <div class="svc-num">02</div>
+        <div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:24px;height:24px"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93A10 10 0 010 12h2M12 2v2M20.49 7.5h-1.8M20.49 16.5h-1.8M12 20v2M3.51 16.5H5.3M3.51 7.5H5.3"/></svg></div>
+        <h3>Electrical Installation & Maintenance</h3>
+        <p>Professional wiring, DB board installation, circuit breakers, earthing, and full electrical compliance. We install and maintain all electrical systems to the highest safety standards.</p>
+        <div class="svc-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:12px;height:12px"><polyline points="5 12 12 5 19 12"/><polyline points="5 19 12 12 19 19"/></svg>Certified & Compliant</div>
+      </div>
+      <div class="svc-big reveal d3">
+        <div class="svc-num">03</div>
+        <div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:24px;height:24px"><path d="M12 22V12M4.93 10.93A7 7 0 0012 22M12 5V2M12 5C8.69 5 6 7.69 6 11c0 2.08.9 3.95 2.35 5.25"/><circle cx="12" cy="7" r="2"/></svg></div>
+        <h3>Borehole Installation & Maintenance</h3>
+        <p>Complete borehole solutions — submersible pump supply, installation, solar pump systems, plumbing connections, and routine servicing. Get clean, reliable water with solar-powered pumps.</p>
+        <div class="svc-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:12px;height:12px"><polyline points="5 12 12 5 19 12"/><polyline points="5 19 12 12 19 19"/></svg>Solar-Powered Options</div>
+      </div>
+      <div class="svc-big reveal d1">
+        <div class="svc-num">04</div>
+        <div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:24px;height:24px"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg></div>
+        <h3>Troubleshooting & Fault Diagnosis</h3>
+        <p>System not working? Inverter fault? No power? Our technicians diagnose and fix problems fast — solar faults, electrical faults, inverter errors, battery issues, and wiring failures.</p>
+        <div class="svc-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:12px;height:12px"><polyline points="5 12 12 5 19 12"/><polyline points="5 19 12 12 19 19"/></svg>Same-Day Response</div>
+      </div>
+      <div class="svc-big reveal d2">
+        <div class="svc-num">05</div>
+        <div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:24px;height:24px"><rect x="1" y="6" width="18" height="12" rx="2"/><line x1="23" y1="13" x2="23" y2="11"/></svg></div>
+        <h3>Battery & Inverter Supply</h3>
+        <p>We supply and install premium LiFePO4 lithium batteries, hybrid inverters, and charge controllers from trusted international brands — sized precisely for your energy needs.</p>
+        <div class="svc-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:12px;height:12px"><polyline points="5 12 12 5 19 12"/><polyline points="5 19 12 12 19 19"/></svg>Top Brands Stocked</div>
+      </div>
+      <div class="svc-big reveal d3" style="background:linear-gradient(135deg,rgba(245,166,35,0.08),rgba(245,166,35,0.03));border-color:rgba(245,166,35,0.25);">
+        <div class="svc-num" style="color:rgba(245,166,35,0.15);">+</div>
+        <div class="svc-ico" style="background:rgba(245,166,35,0.15);border-color:rgba(245,166,35,0.35);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:24px;height:24px"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81"/><path d="M1 1l22 22M3.07 9.81A19.5 19.5 0 015 3.07"/></svg></div>
+        <h3>And Many More…</h3>
+        <p>Our scope goes beyond the basics. Security lighting, pool pumps, geyser systems, generator hookups, smart home wiring — if it involves electricity, we can help.</p>
+        <div style="margin-top:20px;">
+          <a href="https://wa.me/263778890006" class="btn-gold" target="_blank" style="font-size:0.8rem;padding:11px 22px;">
+            Ask About Your Job
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ EMERGENCY ══ -->
+<section id="emergency">
+  <div class="emg-inner">
+    <div class="reveal">
+      <div class="emg-live"><span class="live-pulse"></span>Available 24 Hours / 7 Days</div>
+      <h2>Power Emergency?<br><span style="color:var(--gold2)">Call Us Now.</span></h2>
+      <p>Our technicians are on standby around the clock. Inverter down, electrical fault, pump failure — we respond fast because you can't afford to wait.</p>
+      <div class="emg-list">
+        <div class="emg-li"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>Same-day response for all system failures</div>
+        <div class="emg-li"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>Inverter fault diagnosis & repair</div>
+        <div class="emg-li"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>Electrical fault isolation & fix</div>
+        <div class="emg-li"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>Pump failures & borehole emergencies</div>
+      </div>
+    </div>
+    <div class="emg-cta-box reveal d2">
+      <h3>Call Directly</h3>
+      <p>Speak to a real technician — no call centre, no queue.</p>
+      <a href="tel:+263778890006" class="emg-phone">+263 778 890 006</a>
+      <button class="btn-cta-white" onclick="window.open('https://wa.me/263778890006','_blank')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        WhatsApp Emergency Support
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ══ WHY US ══ -->
+<section id="why">
+  <div class="inner">
+    <div class="section-head reveal" style="text-align:center;">
+      <div class="chip" style="justify-content:center;">Why Choose Us</div>
+      <h2 class="sec-title">What Makes Us <span class="gold">Different</span></h2>
+      <p class="sec-sub" style="margin:0 auto;">Certified, available 24/7, and committed to quality — here's why Zimbabwe chooses Twenty4_7evenn.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal d1">
+        <div class="why-n">01</div>
+        <div class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:22px;height:22px"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+        <h3>Always Available</h3>
+        <p>24/7/365. We don't close. Your power emergency is our priority — call us any time, day or night, and a real technician will respond.</p>
+      </div>
+      <div class="why-card reveal d2">
+        <div class="why-n">02</div>
+        <div class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:22px;height:22px"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+        <h3>Certified Electricians</h3>
+        <p>Our team is professionally trained and certified for solar, electrical, and borehole work. Every job is done safely, compliantly, and to the highest standard.</p>
+      </div>
+      <div class="why-card reveal d3">
+        <div class="why-n">03</div>
+        <div class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:22px;height:22px"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>
+        <h3>Honest Pricing</h3>
+        <p>No hidden costs, no inflated quotes. We give you a clear, upfront breakdown — competitive pricing with zero compromise on quality or safety.</p>
+      </div>
+      <div class="why-card reveal d1">
+        <div class="why-n">04</div>
+        <div class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:22px;height:22px"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+        <h3>Fast Response</h3>
+        <p>Speed is our edge. We arrive prepared, diagnose fast, and fix even faster. No waiting days for a callout — we move when you need us.</p>
+      </div>
+      <div class="why-card reveal d2">
+        <div class="why-n">05</div>
+        <div class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:22px;height:22px"><rect x="2" y="2" width="9" height="9"/><rect x="13" y="2" width="9" height="9"/><rect x="2" y="13" width="9" height="9"/><rect x="13" y="13" width="9" height="9"/></svg></div>
+        <h3>4 Services In One</h3>
+        <p>Solar, electrical, borehole, and troubleshooting — under one roof. No need to call four different companies. We handle your entire property's power needs.</p>
+      </div>
+      <div class="why-card reveal d3">
+        <div class="why-n">06</div>
+        <div class="why-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:22px;height:22px"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <h3>Quality Guaranteed</h3>
+        <p>We stand behind our work with full guarantees on labour and materials. If something goes wrong after installation, we fix it — that's our promise.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PACKAGES ══ -->
+<section id="packages">
+  <div class="inner">
+    <div class="section-head reveal" style="text-align:center;">
+      <div class="chip" style="justify-content:center;">Solar Packages</div>
+      <h2 class="sec-title">Choose Your <span class="gold">System</span></h2>
+      <p class="sec-sub" style="margin:0 auto;">Complete turnkey solar packages for every budget. WhatsApp us for a personalised quote tailored to your exact needs.</p>
+    </div>
+    <div class="pkg-grid">
+      <div class="pkg reveal d1">
+        <div class="pkg-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:36px;height:36px"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+        <h3>Starter</h3>
+        <div class="pkg-sub">Basic Home Backup</div>
+        <div class="pkg-price"><sup>US$</sup>1,100+</div>
+        <div class="pkg-note">From — contact for exact quote</div>
+        <ul class="pkg-feats">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:12px;height:12px"><polyline points="20 6 9 17 4 12"/></svg>1.5kVA Hybrid Inverter</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:12px;height:12px"><polyline points="20 6 9 17 4 12"/></svg>2 x Solar Panels (400W)</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:12px;height:12px"><polyline points="20 6 9 17 4 12"/></svg>1 x Lithium Battery</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:12px;height:12px"><polyline points="20 6 9 17 4 12"/></svg>Professional Installation</li>
+        </ul>
+        <button class="pkg-btn" onclick="window.open('https://wa.me/263778890006','_blank')">Get This Package</button>
+      </div>
+      <div class="pkg pop reveal d2">
+        <div class="pkg-ribbon">Most Popular</div>
+        <div class="pkg-icon" style="margin-top:32px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:36px;height:36px"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+        <h3>Family</h3>
+        <div class="pkg-sub">Mid-Sized Homes</div>
+        <div class="pkg-price"><sup>US$</sup>2,800+</div>
+        <div class="pkg-note">From — contact for exact quote</div>
+        <ul class="pkg-feats">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:12px;height:12px"><polyline points="20 6 9 17 4 12"/></svg>3.5kVA Hybrid Inverter</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:12px;height:12px"><polyline points="20 6 9 17 4 12"/></svg>6 x Solar Panels (450W)</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:12px;height:12px"><polyline points="20 6 9 17 4 12"/></svg>2 x Lithium Batteries</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:12px;height:12px"><polyline points="20 6 9 17 4 12"/></svg>Wi-Fi Monitoring App</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:12px;height:12px"><polyline points="20 6 9 17 4 12"/></svg>2-Year Support</li>
+        </ul>
+        <button class="pkg-btn" onclick="window.open('https://wa.me/263778890006','_blank')">Get This Package</button>
+      </div>
+      <div class="pkg reveal d3">
+        <div class="pkg-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:36px;height:36px"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg></div>
+        <h3>Premium</h3>
+        <div class="pkg-sub">Large Homes & Offices</div>
+        <div class="pkg-price"><sup>US$</sup>5,500+</div>
+        <div class="pkg-note">From — contact for exact quote</div>
+        <ul class="pkg-feats">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:12px;height:12px"><polyline points="20 6 9 17 4 12"/></svg>5.2kVA Hybrid Inverter</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:12px;height:12px"><polyline points="20 6 9 17 4 12"/></svg>10 x Solar Panels (540W)</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:12px;height:12px"><polyline points="20 6 9 17 4 12"/></svg>4 x Lithium Batteries</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:12px;height:12px"><polyline points="20 6 9 17 4 12"/></svg>Advanced Monitoring</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:12px;height:12px"><polyline points="20 6 9 17 4 12"/></svg>5-Year Support</li>
+        </ul>
+        <button class="pkg-btn" onclick="window.open('https://wa.me/263778890006','_blank')">Get This Package</button>
+      </div>
+      <div class="pkg reveal d4">
+        <div class="pkg-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:36px;height:36px"><path d="M2 20V8l6 4V8l6 4V4l8 4v12H2z"/></svg></div>
+        <h3>Commercial</h3>
+        <div class="pkg-sub">Businesses & Farms</div>
+        <div class="pkg-price" style="font-size:1.9rem;">Custom</div>
+        <div class="pkg-note">Free energy audit included</div>
+        <ul class="pkg-feats">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:12px;height:12px"><polyline points="20 6 9 17 4 12"/></svg>10kVA+ Systems</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:12px;height:12px"><polyline points="20 6 9 17 4 12"/></svg>3-Phase Available</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:12px;height:12px"><polyline points="20 6 9 17 4 12"/></svg>Dedicated Manager</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:12px;height:12px"><polyline points="20 6 9 17 4 12"/></svg>Priority SLA Support</li>
+        </ul>
+        <button class="pkg-btn" onclick="window.open('https://wa.me/263778890006','_blank')">Request Quote</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ GALLERY ══ -->
+<section id="gallery">
+  <div class="inner">
+    <div class="section-head reveal">
+      <div class="chip">Our Work</div>
+      <h2 class="sec-title">Projects That <span class="gold">Speak</span></h2>
+      <p class="sec-sub">Every installation done right — homes, offices, and farms across Zimbabwe.</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="gi reveal d1">
+        <img src="https://images.unsplash.com/photo-1611365892117-00ac5ef43c90?w=800&q=80" alt="Rooftop solar">
+        <div class="gi-ov"></div>
+        <div class="gi-cap"><strong>Rooftop Solar System</strong><span>Residential — 5.2kVA</span></div>
+      </div>
+      <div class="gi reveal d2">
+        <img src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?w=600&q=80" alt="Panel array">
+        <div class="gi-ov"></div>
+        <div class="gi-cap"><strong>Ground-Mount Array</strong><span>Farm Installation — 10kVA</span></div>
+      </div>
+      <div class="gi reveal d3">
+        <img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=600&q=80" alt="Technician">
+        <div class="gi-ov"></div>
+        <div class="gi-cap"><strong>Expert Technician</strong><span>Commercial Wiring</span></div>
+      </div>
+      <div class="gi reveal d1">
+        <img src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=600&q=80" alt="Battery bank">
+        <div class="gi-ov"></div>
+        <div class="gi-cap"><strong>Lithium Battery Bank</strong><span>48V Storage System</span></div>
+      </div>
+      <div class="gi reveal d2">
+        <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=600&q=80" alt="Inverter">
+        <div class="gi-ov"></div>
+        <div class="gi-cap"><strong>Hybrid Inverter Install</strong><span>Harare Office Complex</span></div>
+      </div>
+      <div class="gi reveal d3">
+        <img src="https://images.unsplash.com/photo-1545209463-27f5e9e6a8e7?w=600&q=80" alt="Panels">
+        <div class="gi-ov"></div>
+        <div class="gi-cap"><strong>Premium Panel Array</strong><span>Residential — Borrowdale</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ BOREHOLE HIGHLIGHT ══ -->
+<section id="borehole">
+  <div class="inner">
+    <div class="bore-inner">
+      <div class="reveal">
+        <div class="chip">Borehole Services</div>
+        <h2 class="sec-title">Solar-Powered<br><span class="blue">Borehole Solutions</span></h2>
+        <p style="color:var(--text2);margin-bottom:28px;line-height:1.8;">Combine the power of solar with a reliable borehole for a completely off-grid water and power system. We design and install end-to-end solutions tailored for Zimbabwe's conditions.</p>
+        <div class="bore-feature">
+          <div class="bfi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:22px;height:22px"><path d="M12 2a5 5 0 015 5c0 5-5 13-5 13S7 12 7 7a5 5 0 015-5z"/><circle cx="12" cy="7" r="2"/></svg></div>
+          <div><strong>Submersible Pump Supply & Installation</strong><span>High-performance submersible pumps for any borehole depth, professionally installed and tested.</span></div>
+        </div>
+        <div class="bore-feature">
+          <div class="bfi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:22px;height:22px"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+          <div><strong>Solar Pump Systems</strong><span>Eliminate electricity bills entirely — run your borehole pump entirely on solar power, 24/7 with battery backup.</span></div>
+        </div>
+        <div class="bore-feature">
+          <div class="bfi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:22px;height:22px"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg></div>
+          <div><strong>Maintenance & Servicing</strong><span>Routine pump checks, pipe maintenance, and same-day emergency borehole repairs when you need water most.</span></div>
+        </div>
+        <a href="https://wa.me/263778890006" class="btn-blue" target="_blank" style="margin-top:8px;">Get Borehole Quote</a>
+      </div>
+      <div class="reveal d2">
+        <div class="bore-img"><img src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?w=700&q=80" alt="Water pump"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ HOW IT WORKS ══ -->
+<section id="how">
+  <div class="inner">
+    <div class="section-head reveal" style="text-align:center;">
+      <div class="chip" style="justify-content:center;">The Process</div>
+      <h2 class="sec-title">From Call to <span class="gold">Power On</span></h2>
+      <p class="sec-sub" style="margin:0 auto;">Our 4-step process is fast, professional, and completely stress-free for you.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal d1">
+        <div class="step-ring"><span class="step-sn">01</span><span class="step-si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:24px;height:24px;color:var(--gold2)"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07"/></svg></span></div>
+        <h3>You Call or WhatsApp</h3>
+        <p>Reach out via call or WhatsApp. We discuss your needs, property, and budget — fast, no pressure.</p>
+      </div>
+      <div class="step reveal d2">
+        <div class="step-ring"><span class="step-sn">02</span><span class="step-si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:24px;height:24px;color:var(--gold2)"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span></div>
+        <h3>Site Assessment</h3>
+        <p>A certified technician visits your site, assesses requirements, and designs the optimal solution for you.</p>
+      </div>
+      <div class="step reveal d3">
+        <div class="step-ring"><span class="step-sn">03</span><span class="step-si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:24px;height:24px;color:var(--gold2)"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6"/></svg></span></div>
+        <h3>Professional Install</h3>
+        <p>Clean, certified installation completed in 1–2 days. Neat work, no mess left behind.</p>
+      </div>
+      <div class="step reveal d4">
+        <div class="step-ring"><span class="step-sn">04</span><span class="step-si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:24px;height:24px;color:var(--gold2)"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span></div>
+        <h3>Power On!</h3>
+        <p>System commissioned and tested. You're fully trained and enjoying clean, free power.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TESTIMONIALS ══ -->
+<section id="testimonials">
+  <div class="inner">
+    <div class="section-head reveal" style="text-align:center;">
+      <div class="chip" style="justify-content:center;">Customer Reviews</div>
+      <h2 class="sec-title">What Our Clients <span class="gold">Say</span></h2>
+      <p class="sec-sub" style="margin:0 auto;">Real feedback from real Zimbabwe customers. We're proud of the work we do.</p>
+    </div>
+    <div class="rev-grid">
+      <div class="rev reveal d1">
+        <div class="stars">
+          <svg viewBox="0 0 24 24" fill="currentColor" style="width:14px;height:14px"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor" style="width:14px;height:14px"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor" style="width:14px;height:14px"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor" style="width:14px;height:14px"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor" style="width:14px;height:14px"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <p class="rev-text">"They came at 10pm when my inverter failed. Fixed it within an hour. That's the kind of service you simply can't find anywhere else in Zimbabwe. Highly recommend Twenty4_7evenn!"</p>
+        <div class="rev-auth">
+          <div class="rev-av">TM</div>
+          <div class="rev-info"><strong>Tapiwa Moyo</strong><span>Harare — Residential Install</span></div>
+        </div>
+      </div>
+      <div class="rev reveal d2">
+        <div class="stars">
+          <svg viewBox="0 0 24 24" fill="currentColor" style="width:14px;height:14px"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor" style="width:14px;height:14px"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor" style="width:14px;height:14px"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor" style="width:14px;height:14px"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor" style="width:14px;height:14px"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <p class="rev-text">"Best decision I made was calling this team for my solar and borehole setup. They handled everything — professional, clean work, on time. The borehole pump is solar-powered and running perfectly."</p>
+        <div class="rev-auth">
+          <div class="rev-av">RN</div>
+          <div class="rev-info"><strong>Ruvimbo Ndhlovu</strong><span>Bulawayo — Solar + Borehole</span></div>
+        </div>
+      </div>
+      <div class="rev reveal d3">
+        <div class="stars">
+          <svg viewBox="0 0 24 24" fill="currentColor" style="width:14px;height:14px"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor" style="width:14px;height:14px"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor" style="width:14px;height:14px"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor" style="width:14px;height:14px"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width:14px;height:14px;opacity:0.35"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <p class="rev-text">"My office needed rewiring and a new DB board. The team came, quoted fairly, and completed the entire job in one day. No fuss, no mess. Already recommending them to everyone."</p>
+        <div class="rev-auth">
+          <div class="rev-av">CM</div>
+          <div class="rev-info"><strong>Chiedza Mhene</strong><span>Harare CBD — Commercial Electrical</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SAVINGS CALCULATOR ══ -->
+<section id="calculator">
+  <div class="inner">
+    <div class="calc-grid">
+      <div class="calc-info reveal">
+        <div class="chip">Finance Calculator</div>
+        <h2 class="sec-title">Calculate Your <span class="gold">Savings</span></h2>
+        <p>See what you could save by switching to solar. Our estimator calculates your monthly savings and payback period based on your electricity usage.</p>
+        <div class="calc-bens">
+          <div class="cben"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg><span>Typical savings of 60–85% on electricity bills</span></div>
+          <div class="cben"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>Average payback period of 3–5 years in Zimbabwe</span></div>
+          <div class="cben"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><span>20+ years of reliable free energy after breakeven</span></div>
+        </div>
+      </div>
+      <div class="reveal d2">
+        <div class="calc-box">
+          <h3>Savings Estimator</h3>
+          <p>Adjust sliders to see your potential solar savings</p>
+          <div class="cf">
+            <label>Monthly Electricity Bill <span id="bv">US$120</span></label>
+            <input type="range" id="bill" min="20" max="500" value="120" oninput="calc()">
+          </div>
+          <div class="cf">
+            <label>System Size (kVA) <span id="sv">3.5 kVA</span></label>
+            <input type="range" id="size" min="1" max="10" value="3.5" step="0.5" oninput="calc()">
+          </div>
+          <div class="cf">
+            <label>Daily Sunlight Hours <span id="suv">6 hrs</span></label>
+            <input type="range" id="sun" min="4" max="8" value="6" oninput="calc()">
+          </div>
+          <div class="cresults">
+            <div class="cr-title">Your Estimated Results</div>
+            <div class="cr-row"><span>Monthly Solar Saving</span><strong id="rs">US$84</strong></div>
+            <div class="cr-row"><span>Annual Saving</span><strong id="ra">US$1,008</strong></div>
+            <div class="cr-row"><span>Estimated System Cost</span><strong id="rc">US$3,100</strong></div>
+            <div class="cr-row hl"><span>Payback Period</span><strong id="rp">3.1 yrs</strong></div>
+          </div>
+          <div style="margin-top:20px;">
+            <button class="btn-form" onclick="window.open('https://wa.me/263778890006','_blank')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              Get My Custom Quote
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SERVICE AREAS ══ -->
+<section id="areas">
+  <div class="inner">
+    <div class="areas-layout">
+      <div class="reveal">
+        <div class="chip">Service Coverage</div>
+        <h2 class="sec-title">We Work <span class="gold">Nationwide</span></h2>
+        <p style="color:var(--text2);font-size:0.94rem;line-height:1.8;margin-bottom:26px;">Based in Zimbabwe, our certified teams deploy to all provinces — from Harare and Bulawayo to rural farms and remote lodges.</p>
+        <a href="https://wa.me/263778890006" class="btn-gold" target="_blank">Check Your Area</a>
+      </div>
+      <div class="reveal d2">
+        <div class="areas-g">
+          <div class="areas-g-label">Harare & Suburbs</div>
+          <div class="areas-tags">
+            <span class="atag">Harare CBD</span><span class="atag">Borrowdale</span>
+            <span class="atag">Mt Pleasant</span><span class="atag">Highlands</span>
+            <span class="atag">Avondale</span><span class="atag">Marlborough</span>
+            <span class="atag">Greendale</span><span class="atag">Hatfield</span>
+            <span class="atag">Ruwa</span><span class="atag">Chitungwiza</span>
+            <span class="atag">Southerton</span><span class="atag">Msasa</span>
+            <span class="atag">Tynwald</span><span class="atag">Waterfalls</span>
+          </div>
+        </div>
+        <div class="areas-g">
+          <div class="areas-g-label">National Coverage</div>
+          <div class="areas-tags">
+            <span class="atag">Bulawayo</span><span class="atag">Mutare</span>
+            <span class="atag">Gweru</span><span class="atag">Kwekwe</span>
+            <span class="atag">Masvingo</span><span class="atag">Victoria Falls</span>
+            <span class="atag">Chinhoyi</span><span class="atag">Bindura</span>
+            <span class="atag">Kadoma</span><span class="atag">Kariba</span>
+            <span class="atag">Hwange</span><span class="atag">Chegutu</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CONTACT ══ -->
+<div id="contact">
+  <div class="contact-inner">
+    <div class="reveal">
+      <div class="chip">Get In Touch</div>
+      <h2>Ready to Power<br><span class="gold">Your World?</span></h2>
+      <p>Join hundreds of satisfied clients across Zimbabwe who trust Twenty4_7evenn for their solar, electrical, and borehole needs.</p>
+      <div class="cta-btns">
+        <a href="https://wa.me/263778890006" class="btn-gold" target="_blank">WhatsApp Us</a>
+        <a href="tel:+263778890006" class="btn-ghost">+263 778 890 006</a>
+      </div>
+      <div class="info-list">
+        <div class="inf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Available 24 hours / 7 days a week</div>
+        <div class="inf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07"/></svg>+263 778 890 006</div>
+        <div class="inf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>Zimbabwe Nationwide Coverage</div>
+      </div>
+    </div>
+    <div class="form-box reveal d2">
+      <h3>Request a Free Quote</h3>
+      <p>Tell us your needs — we respond within hours.</p>
+      <div class="frow">
+        <div class="fg"><label>First Name</label><input type="text" placeholder="John"></div>
+        <div class="fg"><label>Last Name</label><input type="text" placeholder="Doe"></div>
+      </div>
+      <div class="frow">
+        <div class="fg"><label>Phone / WhatsApp</label><input type="tel" placeholder="07X XXX XXXX"></div>
+        <div class="fg"><label>Your Area</label><input type="text" placeholder="e.g. Harare"></div>
+      </div>
+      <div class="fg">
+        <label>Service Required</label>
+        <select>
+          <option value="">Select a service...</option>
+          <option>Solar Installation</option>
+          <option>Solar Repair / Maintenance</option>
+          <option>Electrical Installation</option>
+          <option>Electrical Maintenance / Fault</option>
+          <option>Borehole Installation</option>
+          <option>Borehole Pump Repair</option>
+          <option>Troubleshooting / Emergency</option>
+          <option>Not Sure — Need Advice</option>
+        </select>
+      </div>
+      <div class="fg"><label>Message</label><textarea placeholder="Describe your needs, current setup, or any issues..."></textarea></div>
+      <button class="btn-form" onclick="submitForm()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        Send Quote Request
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ FAQ ══ -->
+<section id="faq">
+  <div class="inner">
+    <div class="section-head reveal" style="text-align:center;">
+      <div class="chip" style="justify-content:center;">FAQs</div>
+      <h2 class="sec-title">Common <span class="gold">Questions</span></h2>
+    </div>
+    <div class="faq-wrap">
+      <div class="faq-item reveal d1">
+        <button class="faq-q" onclick="toggleFaq(this)">Are you really available 24/7?<div class="faq-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px"><polyline points="6 9 12 15 18 9"/></svg></div></button>
+        <div class="faq-a">Yes — absolutely. Twenty4_7evenn operates around the clock, every day including weekends and public holidays. Call us any time on +263 778 890 006 for emergency response.</div>
+      </div>
+      <div class="faq-item reveal d2">
+        <button class="faq-q" onclick="toggleFaq(this)">How long does a solar installation take?<div class="faq-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px"><polyline points="6 9 12 15 18 9"/></svg></div></button>
+        <div class="faq-a">Most residential solar installations are completed in 1–2 days. Commercial or larger systems may take 3–5 days. We always provide a clear timeline upfront before starting.</div>
+      </div>
+      <div class="faq-item reveal d1">
+        <button class="faq-q" onclick="toggleFaq(this)">Do you also repair other companies' installations?<div class="faq-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px"><polyline points="6 9 12 15 18 9"/></svg></div></button>
+        <div class="faq-a">Yes — we diagnose and repair any solar system or electrical installation, regardless of who originally installed it. Bring us your problem and we'll fix it.</div>
+      </div>
+      <div class="faq-item reveal d2">
+        <button class="faq-q" onclick="toggleFaq(this)">What areas do you cover?<div class="faq-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px"><polyline points="6 9 12 15 18 9"/></svg></div></button>
+        <div class="faq-a">We cover all of Zimbabwe — Harare, Bulawayo, Mutare, Gweru, Victoria Falls, and surrounding areas. Contact us to discuss logistics for remote locations.</div>
+      </div>
+      <div class="faq-item reveal d1">
+        <button class="faq-q" onclick="toggleFaq(this)">Can you combine solar with borehole pump installation?<div class="faq-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px"><polyline points="6 9 12 15 18 9"/></svg></div></button>
+        <div class="faq-a">Absolutely — this is one of our most popular packages. We design and install integrated solar + borehole systems so you have both free electricity and free water from your property.</div>
+      </div>
+      <div class="faq-item reveal d2">
+        <button class="faq-q" onclick="toggleFaq(this)">What warranty do you provide on installations?<div class="faq-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px"><polyline points="6 9 12 15 18 9"/></svg></div></button>
+        <div class="faq-a">Solar panels carry a 25-year performance warranty. Inverters and batteries come with 2–5 year manufacturer warranties. All our labour is guaranteed — if there's an issue, we come back and fix it.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ BRANDS ══ -->
+<section id="brands">
+  <div class="inner">
+    <div style="text-align:center;margin-bottom:34px;" class="reveal">
+      <div class="chip" style="justify-content:center;">Partner Brands</div>
+      <h2 class="sec-title" style="font-size:2rem;">We Work With <span class="gold">The Best</span></h2>
+    </div>
+    <div class="brands-row reveal">
+      <div class="brand-p">Must Power</div>
+      <div class="brand-p">Deye</div>
+      <div class="brand-p">Growatt</div>
+      <div class="brand-p">Jinko Solar</div>
+      <div class="brand-p">Longi</div>
+      <div class="brand-p">Pylontech</div>
+      <div class="brand-p">SRNE</div>
+      <div class="brand-p">Dyness</div>
+      <div class="brand-p">JA Solar</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <a href="#hero" class="logo" style="margin-bottom:16px;display:inline-flex;">
+        <div class="logo-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:22px;height:22px;color:#000"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+        <div class="logo-text"><span class="t1">Twenty4_7evenn</span><span class="t2">Electricals & Solar — Zimbabwe</span></div>
+      </a>
+      <p>Zimbabwe's 24/7 specialist in solar installations, electrical work, borehole systems, and troubleshooting. Certified team, honest pricing, guaranteed quality — we're always ready to help you.</p>
+      <div class="foot-social">
+        <a href="#" class="soc"><svg viewBox="0 0 24 24" fill="currentColor" style="width:15px;height:15px"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+        <a href="#" class="soc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+        <a href="https://wa.me/263778890006" class="soc" target="_blank"><svg viewBox="0 0 24 24" fill="currentColor" style="width:15px;height:15px"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.555 4.116 1.528 5.845L.057 23.428a.5.5 0 00.614.614l5.583-1.471A11.943 11.943 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.96 0-3.793-.5-5.39-1.376l-.387-.22-4.01 1.057 1.057-4.01-.22-.387A9.94 9.94 0 012 12c0-5.514 4.486-10 10-10s10 4.486 10 10-4.486 10-10 10z"/></svg></a>
+      </div>
+    </div>
+    <div class="foot-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Solar Installation</a></li>
+        <li><a href="#services">Electrical Work</a></li>
+        <li><a href="#borehole">Borehole Systems</a></li>
+        <li><a href="#services">Troubleshooting</a></li>
+        <li><a href="#emergency">Emergency Call-Out</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#gallery">Our Work</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+        <li><a href="#calculator">Savings Tool</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+263778890006">+263 778 890 006</a></li>
+        <li><a href="https://wa.me/263778890006" target="_blank">WhatsApp Us</a></li>
+        <li><a href="#">Zimbabwe Nationwide</a></li>
+        <li><a href="#">Available 24/7</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2025 Twenty4_7evenn Electricals & Solar. All rights reserved.</span>
+    <span>Zimbabwe Nationwide — Available 24/7</span>
+    <span><a href="#">Privacy Policy</a> · <a href="#">Terms</a></span>
+  </div>
+</footer>
+
+<script>
+// NAV SCROLL
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('scrolled',window.scrollY>60);
+});
+
+// MOBILE MENU
+function toggleMenu(){
+  document.getElementById('mobMenu').classList.toggle('open');
+}
+
+// SCROLL REVEAL
+const obs=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis');});
+},{threshold:0.08});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// FAQ
+function toggleFaq(btn){
+  const item=btn.parentElement;
+  const wasOpen=item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+  if(!wasOpen)item.classList.add('open');
+}
+
+// FORM SUBMIT
+function submitForm(){
+  const btn=document.querySelector('.btn-form');
+  btn.innerHTML='✓ Request Sent!';
+  btn.style.background='linear-gradient(135deg,#22c55e,#16a34a)';
+  setTimeout(()=>{
+    btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg> Send Quote Request';
+    btn.style.background='';
+  },3500);
+}
+
+// CALCULATOR
+function calc(){
+  const bill=parseInt(document.getElementById('bill').value);
+  const size=parseFloat(document.getElementById('size').value);
+  const sun=parseInt(document.getElementById('sun').value);
+
+  document.getElementById('bv').textContent='US$'+bill;
+  document.getElementById('sv').textContent=size+' kVA';
+  document.getElementById('suv').textContent=sun+' hrs';
+
+  ['bill','size','sun'].forEach(id=>{
+    const inp=document.getElementById(id);
+    const pct=((inp.value-inp.min)/(inp.max-inp.min))*100;
+    inp.style.background=`linear-gradient(90deg,var(--gold) ${pct}%,var(--dark5) ${pct}%)`;
+  });
+
+  const savePct=Math.min(0.85,0.4+(sun-4)*0.06+(size/10)*0.2);
+  const save=Math.round(bill*savePct);
+  const annual=save*12;
+  const cost=Math.round(size*850+600);
+  const payback=(cost/annual).toFixed(1);
+
+  document.getElementById('rs').textContent='US$'+save;
+  document.getElementById('ra').textContent='US$'+annual.toLocaleString();
+  document.getElementById('rc').textContent='US$'+cost.toLocaleString();
+  document.getElementById('rp').textContent=payback+' yrs';
+}
+window.addEventListener('load',calc);
+
+// SMOOTH SCROLL
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'});}
+  });
+});
+</script>
+</body>
+</html>
